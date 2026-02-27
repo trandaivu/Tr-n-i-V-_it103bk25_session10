@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+<script>
+    const footballer = {
+        name: "De Bruyne",
+        position: "Midfielder",
+        goals: 8,
+        assists: 25,
+        matchesPlayed: 35
+    };
+
+    function calculatePerformanceMetrics(footballer) {
+
+        let performanceScore =
+            (footballer.goals + footballer.assists) /
+            footballer.matchesPlayed;
+
+        performanceScore = Number(performanceScore.toFixed(2));
+
+        footballer.performancePerMatch = performanceScore;
+
+        footballer.isKeyPlayer = performanceScore >= 1.0;
+
+        console.log(footballer);
+    }
+
+    calculatePerformanceMetrics(footballer);
+</script>
+</body>
+
+</html>

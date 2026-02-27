@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+const squadList = [
+    { name: "Messi", position: "Forward", age: 36, goals: 25, assists: 15, matches: 34, yellowCards: 2 },
+    { name: "Ronaldo", position: "Forward", age: 39, goals: 30, assists: 10, matches: 38, yellowCards: 4 },
+    { name: "Neymar", position: "Forward", age: 32, goals: 18, assists: 20, matches: 32, yellowCards: 3 },
+    { name: "De Bruyne", position: "Midfielder", age: 33, goals: 8, assists: 25, matches: 35, yellowCards: 1 },
+    { name: "Kante", position: "Midfielder", age: 33, goals: 2, assists: 6, matches: 36, yellowCards: 0 },
+    { name: "Van Dijk", position: "Defender", age: 33, goals: 5, assists: 3, matches: 33, yellowCards: 2 },
+    { name: "Alisson", position: "Goalkeeper", age: 31, goals: 0, assists: 1, matches: 37, yellowCards: 0 }
+];
+
+function buildTeamRanking(minimumGames, roster) {
+
+    const eligibleList = roster
+        .filter(athlete => athlete.matches >= minimumGames)
+        .map((athlete, originalOrder) => {
+
+            const attackRating = Number(
+                ((athlete.goals + athlete.assists) / athlete.matches).toFixed(2)
+            );
+
+            const overallRating = Number(
+                (attackRating - (athlete.yellowCards / athlete.matches) * 10).toFixed(2)
+            );
+
+            return {
+                ...athlete,
+                attackRating,
+                overallRating,
+                originalOrder
+            };
+        });
+
+    const sortedRanking = eligibleList.sort((a, b) => {
+
+        if (b.overallRating !== a.overallRating) {
+            return b.overallRating - a.overallRating;
+        }
+
+        if (b.attackRating !== a.attackRating) {
+            return b.attackRating - a.attackRating;
+        }
+
+        if (b.goals !== a.goals) {
+            return b.goals - a.goals;
+        }
+
+        return a.originalOrder - b.originalOrder;
+    });
+
+    console.log("=== TEAM RANKING REPORT ===");
+
+    sortedRanking.forEach((athlete, rank) => {
+        console.log(
+            `${rank + 1}. ${athlete.name} | Overall: ${athlete.overallRating} | Attack: ${athlete.attackRating} | Goals: ${athlete.goals}`
+        );
+    });
+
+    console.log("");
+    console.log("Total ranked players:", sortedRanking.length);
+
+    if (sortedRanking.length > 0) {
+
+        console.log("Top performer:", sortedRanking[0].name);
+
+        const averageOverall =
+            sortedRanking.reduce((total, athlete) => total + athlete.overallRating, 0)
+            / sortedRanking.length;
+
+        console.log("Average overall rating:", averageOverall.toFixed(2));
+    }
+}
+
+buildTeamRanking(30, squadList);
+    </script>
+</body>
+
+</html>
